@@ -1,0 +1,15 @@
+services:
+  gnb:
+    # Official OCUDU gNB, ubuntu-24.04-neon-20261210_0ad4b6c0.
+    image: registry.gitlab.com/ocudu/ocudu/images/gnb-uhd@sha256:2e80ee9188f277f6bf48f22479e6a8647e17447f0e97ae51c6fe7d9f5cd84de0
+    platform: linux/arm64
+    entrypoint: ["/usr/local/bin/gnb", "-c", "/etc/gnb.yml"]
+    working_dir: /tmp
+    ports:
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - ./config/gnb.yml:/etc/gnb.yml:ro
+    cap_add:
+      - SYS_NICE
+    stdin_open: true
+    tty: true

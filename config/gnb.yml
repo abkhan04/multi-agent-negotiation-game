@@ -1,0 +1,38 @@
+cu_cp:
+  amf:
+    no_core: true
+
+cell_cfg:
+  pci: 1
+  dl_arfcn: 368500
+  band: 3
+  channel_bandwidth_MHz: 10
+  common_scs: 15
+  plmn: "00101"
+  tac: 7
+  slicing:
+    - sst: 0
+
+fapi_dummy:
+  clock: realtime
+
+test_mode:
+  test_ue:
+    rnti: 0x44
+    ri: 1
+    cqi: 15
+    nof_ues: 1
+    pusch_active: true
+    pdsch_active: true
+
+metrics:
+  enable_json: true
+
+remote_control:
+  bind_addr: 0.0.0.0
+  port: 8001
+  enabled: true
+
+log:
+  filename: stdout
+  all_level: warning
