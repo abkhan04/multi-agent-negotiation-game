@@ -27,6 +27,7 @@ test_mode:
 
 metrics:
   enable_json: true
+  enable_log: true
 
 remote_control:
   bind_addr: 0.0.0.0
@@ -34,5 +35,5 @@ remote_control:
   enabled: true
 
 log:
-  filename: stdout
+  filename: /logs/gnb.log
   all_level: warning

@@ -9,6 +9,7 @@ services:
       - "127.0.0.1:8001:8001"
     volumes:
       - ./config/gnb.yml:/etc/gnb.yml:ro
+      - ./data/logs:/logs
     cap_add:
       - SYS_NICE
     stdin_open: true
