@@ -5,15 +5,15 @@ from datetime import UTC, datetime
 from os import SEEK_END
 from pathlib import Path
 
-from mcp.server import MCPServer
-from mcp.server.mcpserver.exceptions import ToolError
+from mcp.server.fastmcp import FastMCP
+from mcp.server.fastmcp.exceptions import ToolError
 from pydantic import StrictInt
 from websockets.asyncio.client import connect
 
 URL = "ws://127.0.0.1:8001"
 LOG_FILE = Path(__file__).resolve().parents[1] / "data/logs/gnb.log"
 
-mcp = MCPServer("multi-agent-negotiation-game")
+mcp = FastMCP("multi-agent-negotiation-game", host="127.0.0.1", port=8000, stateless_http=True)
 
 current_max_prb = None
 lock = asyncio.Lock()
@@ -133,6 +133,9 @@ async def get_logs():
                 cell_line = None
                 continue
 
+            if read_counter(cell_line, "nof_ues") != 1:
+                raise ToolError("Expected exactly one UE in the scheduler log.")
+
             return {
                 "timestamp": cell_line.split()[0],
                 "nof_prbs": read_counter(cell_line, "nof_prbs"),
@@ -215,4 +218,4 @@ async def set_max_prb(percent: StrictInt):
 
 
 if __name__ == "__main__":
-    mcp.run("streamable-http", host="127.0.0.1", port=8000)
+    mcp.run("streamable-http")
