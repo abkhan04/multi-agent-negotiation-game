@@ -218,4 +218,4 @@ async def set_max_prb(percent: StrictInt):
 
 
 if __name__ == "__main__":
-    mcp.run("streamable-http")
+    mcp.run()
