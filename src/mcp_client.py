@@ -13,7 +13,7 @@ from websockets.asyncio.client import connect
 URL = "ws://127.0.0.1:8001"
 LOG_FILE = Path(__file__).resolve().parents[1] / "data/logs/gnb.log"
 
-mcp = FastMCP("multi-agent-negotiation-game", host="127.0.0.1", port=8000, stateless_http=True)
+mcp = FastMCP("multi-agent-negotiation-game")
 
 current_max_prb = None
 lock = asyncio.Lock()
@@ -186,7 +186,7 @@ async def get_energy_metrics():
 
 
 @mcp.tool()
-async def set_max_prb(percent: StrictInt):
+async def set_max_prb(percent: StrictInt) -> dict[str, int]:
     """Set the maximum PRB allocation to an integer from 1 to 100 percent and return the acknowledged cap."""
     global current_max_prb
 
