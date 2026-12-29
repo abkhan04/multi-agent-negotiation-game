@@ -133,9 +133,6 @@ async def get_logs():
                 cell_line = None
                 continue
 
-            if read_counter(cell_line, "nof_ues") != 1:
-                raise ToolError("Expected exactly one UE in the scheduler log.")
-
             return {
                 "timestamp": cell_line.split()[0],
                 "nof_prbs": read_counter(cell_line, "nof_prbs"),
